@@ -1,0 +1,25 @@
+<!-- old version -->
+
+<p [ngClass]="{
+  'active': isActive,
+  'inactive': !isActive
+}">
+  User Status
+</p>
+
+
+<p [ngClass]="'active'">
+  Hello Angular
+</p>
+
+
+<p [ngClass]="['active', 'bold-text', 'testClass']">
+  Hello Angular
+</p>
+
+<button (click)="isActive = !isActive">
+  Change Status
+</button>
+
+
+
