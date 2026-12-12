@@ -1,0 +1,41 @@
+<p>{{stuName()[0].name}}</p>
+
+<p>{{count()}}</p>
+
+<!-- <p>{{ 10 + 20 }}</p> -->
+
+<!-- Event binding -->
+
+<button (click)="changeName()">Click</button>
+<button (click)="increment()" >+</button>
+<button (click)="decrement()" >-</button>
+
+  <!-- tow way  binding -->
+<!-- <input [(ngModel)]="name"> -->
+
+<!-- <h2>{{name()}}</h2> -->
+
+<!-- property binding -->
+
+<button [disabled]="isAdmin">Submit</button>
+<br>
+<br>
+
+<input [type]="inputType">
+
+<div *ngIf="false; else loginTemplate">
+
+</div>
+
+<ng-template #loginTemplate>
+    hii
+</ng-template>
+
+
+
+<!-- 
+<p>{{student?.[0]?.name}}</p>
+<p>{{student?.[0]?.age}}</p> -->
+
+
+
