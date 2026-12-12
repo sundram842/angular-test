@@ -1,21 +1,145 @@
-<!-- old version -->
+ <!-- old version if -->
+  <h1 *ngIf="isLoggedIn">
+  Welcome User
+</h1>
+
+<!-- new version if -->
+
+@if (isLoggedIn) {
+  <h1>Welcome User</h1>
+}
+
+<!-- old version else if -->
+
+<div *ngIf="isLoggedIn; else loginTemplate">
+  Welcome User
+</div>
+
+<ng-template #loginTemplate>
+  Please Login
+</ng-template>
+
+<!-- new version else if -->
+
+
+@if (isLoggedIn) {
+  <h2>Welcome User</h2>
+} @else {
+  <h2>Please Login</h2>
+}
+
+<!-- new version else if  -->
+
+@if (marks >= 90) {
+  <h2>Grade A</h2>
+} @else if (marks >= 60) {
+  <h2>Grade B</h2>
+} @else {
+  <h2>Grade C</h2>
+}
+
+<!-- old version for loop -->
+
+<ul>
+  <li *ngFor="let fruit of fruits">
+    {{ fruit }}
+  </li>
+</ul>
+
+<!-- new version for loop -->
+
+<ul>
+  @for (fruit of fruits; track fruit; let i = $index) {
+    <li>{{ fruit }} {{i}}</li>
+  }
+</ul>
+
+
+<!-- new version for loop -->
+
+@for (product of products; track product.id) {
+  <div>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price }}</p>
+  </div>
+}
+
+<p>{{items?.length}}</p>
+
+
+<!-- switch case old version-->
+ <div [ngSwitch]="role">
+
+  <h2 *ngSwitchCase="'admin'">
+    Admin Dashboard
+  </h2>
+
+  <h2 *ngSwitchCase="'user'">
+    User Dashboard
+  </h2>
+
+  <h2 *ngSwitchDefault>
+    Guest Dashboard
+  </h2>
+
+</div>
+
+<!-- new version -->
+
+@switch (role) {
+
+  @case ('admin') {
+    <h2>Admin Dashboard</h2>
+  }
+
+  @case ('user') {
+    <h2>User Dashboard</h2>
+  }
+
+  @default {
+    <h2>Guest Dashboard</h2>
+  }
+
+}
+
+<!-- ng class old version-->
 
 <p [ngClass]="{
   'active': isActive,
-  'inactive': !isActive
+  'inactive': !isActive,
+
 }">
   User Status
 </p>
 
+<!-- ng class new version-->
 
-<p [ngClass]="'active'">
-  Hello Angular
+<p
+  [class.active]="isActive"
+  [class.inactive]="!isActive"
+>
+  User Status
 </p>
 
 
-<p [ngClass]="['active', 'bold-text', 'testClass']">
-  Hello Angular
+<!-- ng style old version  -->
+
+<p [ngStyle]="{
+  'color': textColor,
+}">
+  Welcome to Angular
 </p>
+
+
+
+<!-- ng style new version -->
+
+<p
+  [style.color]="textColor"
+>
+  Welcome to Angular
+</p>
+
 
 <button (click)="isActive = !isActive">
   Change Status
@@ -23,3 +147,9 @@
 
 
 
+
+<!-- ng generate directive highlight -->
+
+<p appHighlight>
+  Hover over this text
+</p>
