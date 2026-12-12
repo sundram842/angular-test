@@ -1,0 +1,9 @@
+.active {
+    background-color: green;
+    padding: 10px;
+}
+
+.inactive {
+    background-color: red;
+    padding: 10px;
+}

@@ -1,0 +1,172 @@
+<!-- <p>directives works!</p> -->
+
+<!-- <h1 *ngIf="isLoggedIn">
+    Welcome user
+</h1> -->
+
+<!-- <div *ngIf="isLoggedIn; else loginTemplate">
+
+    <h1>
+        Welcome user
+    </h1>
+
+</div>
+
+<ng-template #loginTemplate>
+     <p> please login</p>
+
+</ng-template> -->
+
+<!-- <div *ngIf="marks >= 90">
+   Grad A
+</div>
+
+<div *ngIf="marks >= 60 && marks < 90">
+   Grad B
+</div>
+
+<div *ngIf="marks < 60">
+   Grad c
+</div> -->
+
+
+ <!-- for loop -->
+
+ <!-- <div *ngIf="fruit.length > 0;else notAvil">
+ <ul>
+    <li *ngFor="let fruit of fruit">
+        <p>{{fruit}}</p>
+
+    </li>
+</ul> 
+ </div>
+
+ <ng-template #notAvil>
+     <p> Not found</p>
+
+</ng-template> -->
+
+<!-- <div [ngSwitch]="role">
+
+    <h2 *ngSwitchCase = "'admin'">
+       Admin Dashboard
+    </h2>
+
+      <h2 *ngSwitchCase = "'user'">
+        User Dashboard
+    
+    </h2>
+
+       <h2 *ngSwitchDefault>
+        Guest Dashboard
+    
+    </h2>
+
+</div> -->
+
+
+<!-- <p [ngClass]="{
+    'active': isActive,
+    'inactive': !isActive
+}" >
+  user Active
+</p>
+
+<button (click)="isActive = !isActive" >Change status</button> -->
+
+
+
+
+
+
+<!-- ---------------------------------------------- -->
+
+
+
+<!-- @if(isLoggedIn) {
+    <h2>Welcome user</h2>
+  
+}@else {
+    <p> please login</p> 
+}
+
+@if(marks >= 90){
+    <p>
+        Grad A
+    </p>
+} @else if (marks >= 60) {
+   <p>
+        Grad B
+    </p> 
+} @else {
+     <p>
+        Grad C
+    </p> 
+} -->
+
+<!-- <button (click) = removeProduct()>
+    remove product
+</button>
+
+ <ul>
+    @for(fruits of fruit; track fruit){
+
+        <li>{{fruits}}</li>
+
+    }
+</ul>
+
+@for(product of products; track product.id; let index = $index; let count = $count; let first = $first; let last = $last; let even = $even; let odd = $odd){
+    <div>
+         <p>{{odd}}</p>
+        <h3>{{product?.name}}</h3>
+        <p>{{product?.price}}</p>
+    </div>
+
+}@empty {
+    <p>Not product found</p>
+}
+
+
+@switch(role) {
+
+    @case('admin'){
+      <p> Admin Dashboard</p>
+    }
+    @case('user') {
+        <p>User Dashboard</p>
+
+    } @default {
+        <p>Guest Dashboard</p>
+
+    }
+}
+<input [(ngModel)] = "role">
+<p>{{role}}</p>
+
+<button (click)="updateRole()" >Change Role</button> -->
+
+
+<p
+ [class.active] = "isActive"
+ [class.inactive] = "!isActive"
+>
+  User Status
+</p>
+
+<p 
+[ngStyle] = "{
+    'color': textColor
+}"
+>
+User Status
+</p>
+
+<button (click)="isActive = !isActive">Change status</button>
+
+
+
+
+
+
+
