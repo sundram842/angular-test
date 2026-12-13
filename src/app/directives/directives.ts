@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Highlight} from '../highlight'
 
 interface Products {
   id:number
@@ -10,7 +11,7 @@ interface Products {
 
 @Component({
   selector: 'app-directives',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Highlight],
   templateUrl: './directives.html',
   styleUrl: './directives.css',
 })

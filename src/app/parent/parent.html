@@ -1,0 +1,8 @@
+<p>parent works!</p>
+
+
+
+
+<app-child [parentMessage]="name" (sendData)="receiveMessage($event)"></app-child>
+
+<button (click)="messageChange()" >Change massage</button>
