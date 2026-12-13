@@ -2,4 +2,14 @@
 <h1>Hi parent</h1>
 <p>{{parentMessage}}</p>
 
-<button (click)="sendMessage()" >SendMessage</button>
+<p>{{productForChild[0]}}</p>
+<p>{{productForChild[1]}}</p>
+
+<input [(ngModel)]="productName">
+<p>{{productName}}</p>
+
+<button (click)="sendMessage()">SendMessage</button>
+
+<ng-content></ng-content>
+
+

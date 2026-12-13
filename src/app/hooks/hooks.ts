@@ -24,13 +24,14 @@ export class Hooks implements OnInit {
 
   // constructor()  it is not hooks
 
-  //ngOnChange()
-  // ngOnInit()
-  // ngDoCheck()
+  //ngOnChange() *
+  // ngOnInit()  *
+
+  // ngDoCheck()     
   // ngAfterContentInit()
   // ngAfterContentCheked()
-  // ngAfterViewInit()
+  // ngAfterViewInit()   *
   // ngAfterViewChecked()
-  // ngDestroy()
+  // ngDestroy()  *
 
 }

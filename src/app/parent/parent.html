@@ -1,8 +1,20 @@
 <p>parent works!</p>
 
 
+<button (click)="increaseCount()"> + </button>
+
+<input #userName [(ngModel)]="inputValue">
+
+<p>{{inputValue}}</p>
 
 
-<app-child [parentMessage]="name" (sendData)="receiveMessage($event)"></app-child>
+<app-child [parentMessage]="name" [productForChild]="products" (sendData)="receiveMessage($event)">
+<p #pMessage> I am projected content {{count}}</p>
+</app-child>
+
+
+
 
 <button (click)="messageChange()" >Change massage</button>
+
+<button (click)="addProduct()" >Add product</button>
