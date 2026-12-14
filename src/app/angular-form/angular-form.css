@@ -1,0 +1,80 @@
+.container {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: 500;
+}
+
+input:not([type="checkbox"]) {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: red;
+}
+
+small {
+  color: #dc2626;
+  font-size: 12px;
+  display: block;
+}
+
+.phone-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.phone-input {
+  flex: 1;
+}
+
+.gender-group {
+  display: flex;
+  gap: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+}
+
+.submit-btn {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  border: none;
+}

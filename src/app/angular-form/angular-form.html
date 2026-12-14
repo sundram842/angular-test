@@ -1,0 +1,249 @@
+<div>
+
+  <h2>User Registration</h2>
+
+  <form
+    [formGroup]="registrationForm"
+    (ngSubmit)="onSubmit()"
+  >
+
+    <!-- FIRST NAME -->
+
+    <div>
+
+      <label>First Name *</label>
+
+      <input
+        type="text"
+        formControlName="firstName"
+        placeholder="Enter first name"
+      />
+
+      @if (f.firstName.touched && f.firstName.invalid) {
+
+        @if (f.firstName.hasError('required')) {
+          <small>First name is required.</small>
+        }
+
+        @if (f.firstName.hasError('minlength')) {
+          <small>Minimum 3 characters required.</small>
+        }
+
+        @if (f.firstName.hasError('maxlength')) {
+          <small>Maximum 20 characters allowed.</small>
+        }
+
+      }
+
+    </div>
+
+
+    <!-- LAST NAME -->
+
+    <div class="form-field">
+
+      <label>Last Name</label>
+
+      <input
+        type="text"
+        formControlName="lastName"
+        placeholder="Enter last name"
+      />
+
+      @if (f.lastName.touched) {
+
+        @if (f.lastName.hasError('maxlength')) {
+          <small>Maximum 20 characters allowed.</small>
+        }
+
+      }
+
+    </div>
+
+
+    <!-- DATE OF BIRTH -->
+
+    <div class="form-field">
+
+      <label>Date of Birth *</label>
+
+      <input
+        type="date"
+        formControlName="dob"
+        [max]="maxDob"
+      />
+
+      @if (f.dob.touched && f.dob.invalid) {
+
+        @if (f.dob.hasError('required')) {
+          <small>Date of birth is required.</small>
+        }
+
+        @if (f.dob.hasError('minimumAge')) {
+          <small>You must be at least 18 years old.</small>
+        }
+
+        @if (f.dob.hasError('invalidDate')) {
+          <small>Enter a valid date.</small>
+        }
+
+      }
+
+    </div>
+
+
+    <!-- PHONE NUMBERS -->
+
+    <div class="form-field" formArrayName="phoneNumbers">
+
+      <label>Phone Numbers *</label>
+
+      @for (
+        phone of phoneNumbers.controls;
+        track phone;
+        let i = $index
+      ) {
+
+        <div class="phone-group">
+
+          <div class="phone-input">
+
+            <input
+              type="text"
+              inputmode="numeric"
+              [formControlName]="i"
+              placeholder="Enter phone number"
+            />
+
+            @if (phone.touched && phone.invalid) {
+
+              @if (phone.hasError('required')) {
+                <small>Phone number is required.</small>
+              }
+
+              @if (phone.hasError('pattern')) {
+                <small>Only numbers are allowed.</small>
+              }
+
+            }
+
+          </div>
+
+          <button
+            type="button"
+            (click)="removePhone(i)"
+            class="delete-btn"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      }
+
+
+      <!-- FORM ARRAY VALIDATION -->
+
+      @if (
+        phoneNumbers.touched &&
+        phoneNumbers.hasError('required')
+      ) {
+        <small>
+          At least one phone number is required.
+        </small>
+      }
+
+      @if (phoneNumbers.hasError('duplicatePhone')) {
+        <small>
+          Duplicate phone numbers are not allowed.
+        </small>
+      }
+
+      <div class="actions">
+
+        <button type="button" (click)="addPhone()">
+          + Add Phone
+        </button>
+
+        <button type="button" (click)="clearPhones()">
+          Delete All
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- GENDER -->
+
+    <div class="form-field">
+
+      <label>Gender *</label>
+
+      <div class="gender-group">
+
+        @for (gender of genders; track gender) {
+
+          <label>
+
+            <input
+              type="checkbox"
+              [checked]="f.gender.value === gender"
+              (change)="selectGender(gender, $event)"
+            />
+
+            {{ gender }}
+
+          </label>
+
+        }
+
+      </div>
+
+      @if (
+        f.gender.touched &&
+        f.gender.hasError('required')
+      ) {
+        <small>Please select a gender.</small>
+      }
+
+    </div>
+
+
+    <!-- SUBMIT -->
+
+    <button type="submit" class="submit-btn">
+      Submit
+    </button>
+
+
+    <!-- FORM UPDATE BUTTONS -->
+
+    <div class="actions">
+
+      <button
+        type="button"
+        (click)="updateFirstName()"
+      >
+        Update First Name
+      </button>
+
+      <button
+        type="button"
+        (click)="setFormValue()"
+      >
+        Set Value
+      </button>
+
+      <button
+        type="button"
+        (click)="patchFormValue()"
+      >
+        Patch Value
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
