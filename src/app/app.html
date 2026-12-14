@@ -1,2 +1,36 @@
 
+<h1>My online Store</h1>
+
+<a routerLink="products" >Product</a>
+
+<br>
+<br>
+
+
+<button (click)="pagefour()" > 404 </button>
+
+<br>
+<br>
+
+<button (click)="dashboard()" > dashboard </button>
+
+
+
+
+<button (click)="getProduct()" > product Detail </button>
+
+<br>
+<br>
+
+<button (click)="getProduct1()" > product Detail-1 </button>
+
+<a [routerLink]="['product', '12345678']" 
+  [queryParams]="{
+    category: 'mobile',
+    page: 2
+  }"
+>Product Detail</a>
+
 <router-outlet />
+
+<h1>Copyright 2026</h1>
