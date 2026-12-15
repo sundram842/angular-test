@@ -12,7 +12,7 @@ export class App {
 
   constructor(private route: Router) { }
 
-  id: string = '12diwe63479821'
+  id: string = '12diwe63479821';
 
   getProduct() {
     this.route.navigate(['/product', this.id], {

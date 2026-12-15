@@ -6,6 +6,9 @@ import { Hooks } from './hooks/hooks';
 import { Home } from './home/home';
 import { Products } from './products/products';
 import { ProductDetail } from './product-detail/product-detail';
+import { canActivatesGuard } from './guards/can-activates-guard';
+import { unsavechangeGuard } from './guards/unsavechange-guard';
+import { canMathGuardGuard } from './guards/can-math-guard-guard';
 
 export const routes: Routes = [
     // {
@@ -23,11 +26,22 @@ export const routes: Routes = [
         pathMatch:'full'
 
     },
+       {
+        path:'edit-product',
+        loadComponent:()=>import('./edit-product/edit-product').then((c)=>c.EditProduct),
+        canDeactivate:[unsavechangeGuard]
 
+      },
+    {
+      path:'login',
+      loadComponent:()=>import('./login/login').then((c)=>c.Login)
+
+    },
 
       {
         path:'home',
         loadComponent:()=>import('./home/home').then((c)=>c.Home),
+        canActivate:[canActivatesGuard]
       },
       {
         path:'404',
@@ -47,21 +61,32 @@ export const routes: Routes = [
             }
         ]
       },
+       {
+        path:'products',
+         canMatch:[canMathGuardGuard],
+        loadComponent:()=>import('./admin-product/admin-product').then((c)=>c.AdminProduct),
+       
+
+      },
       {
         path:'products',
         loadComponent:()=>import('./products/products').then((c)=>c.Products)
 
       },
+      
       {
         path:'product/:id',
         loadComponent:()=>import('./product-detail/product-detail').then((c)=>c.ProductDetail)
 
       },
+   
       {
         path:'**',
         redirectTo:'404'
 
-      }
+      },
+      
+     
 
     //   /product?category=mobile&page=2&sort=price
 ];
