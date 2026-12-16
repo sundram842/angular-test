@@ -1,0 +1,395 @@
+<div class="container">
+
+  <h2>Student Registration Form</h2>
+
+  <form
+    [formGroup]="studentForm"
+    (ngSubmit)="onSubmit()"
+  >
+
+    <!-- First Name -->
+
+    <div class="form-group">
+
+      <label>First Name *</label>
+
+      <input
+        type="text"
+        formControlName="firstName"
+        placeholder="Enter first name"
+      />
+
+      @if (f['firstName'].touched) {
+
+        @if (f['firstName'].hasError('required')) {
+          <small class="error">
+            First name is required.
+          </small>
+        }
+
+        @if (f['firstName'].hasError('minlength')) {
+          <small class="error">
+            Minimum 3 characters are required.
+          </small>
+        }
+
+        @if (f['firstName'].hasError('maxlength')) {
+          <small class="error">
+            Maximum 30 characters are allowed.
+          </small>
+        }
+
+      }
+
+    </div>
+
+
+    <!-- Last Name -->
+
+    <div class="form-group">
+
+      <label>Last Name</label>
+
+      <input
+        type="text"
+        formControlName="lastName"
+        placeholder="Enter last name"
+      />
+
+      @if (
+        f['lastName'].touched &&
+        f['lastName'].hasError('maxlength')
+      ) {
+
+        <small class="error">
+          Maximum 30 characters are allowed.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Date of Birth -->
+
+    <div class="form-group">
+
+      <label>Date of Birth *</label>
+
+      <input
+        type="date"
+        formControlName="dob"
+      />
+
+      @if (f['dob'].touched) {
+
+        @if (f['dob'].hasError('required')) {
+          <small class="error">
+            Date of birth is required.
+          </small>
+        }
+
+        @if (f['dob'].hasError('minimumAge')) {
+          <small class="error">
+            You must be at least 18 years old.
+          </small>
+        }
+
+        @if (f['dob'].hasError('invalidDate')) {
+          <small class="error">
+            Please enter a valid date.
+          </small>
+        }
+
+      }
+
+    </div>
+
+
+    <!-- Phone Numbers FormArray -->
+
+    <div class="form-group" formArrayName="phones">
+
+      <label>Phone Numbers *</label>
+
+      @for (phone of phones.controls; track phone; let i = $index) {
+
+        <div class="phone-row">
+
+          <input
+            type="text"
+            inputmode="numeric"
+            [formControlName]="i"
+            placeholder="Enter phone number"
+          />
+
+          <button
+            type="button"
+            class="delete-btn"
+            [disabled]="phones.length === 1"
+            (click)="removePhone(i)"
+          >
+            Delete
+          </button>
+
+        </div>
+
+        @if (phone.touched) {
+
+          @if (phone.hasError('required')) {
+            <small class="error">
+              Phone number is required.
+            </small>
+          }
+
+          @if (phone.hasError('pattern')) {
+            <small class="error">
+              Only numbers are allowed.
+            </small>
+          }
+
+        }
+
+      }
+
+      @if (phones.hasError('duplicatePhone')) {
+
+        <small class="error">
+          Duplicate phone numbers are not allowed.
+        </small>
+
+      }
+
+      <div class="button-group">
+
+        <button
+          type="button"
+          (click)="addPhone()"
+        >
+          + Add Phone
+        </button>
+
+        <button
+          type="button"
+          [disabled]="phones.length === 1"
+          (click)="removeLastPhone()"
+        >
+          Remove Last
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Gender -->
+
+    <div class="form-group">
+
+      <label>Gender *</label>
+
+      <div class="radio-group">
+
+        <label>
+          <input
+            type="radio"
+            formControlName="gender"
+            value="Male"
+          />
+          Male
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            formControlName="gender"
+            value="Female"
+          />
+          Female
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            formControlName="gender"
+            value="Other"
+          />
+          Other
+        </label>
+
+      </div>
+
+      @if (
+        f['gender'].touched &&
+        f['gender'].hasError('required')
+      ) {
+
+        <small class="error">
+          Please select your gender.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Course Dropdown -->
+
+    <div class="form-group">
+
+      <label>Course *</label>
+
+      <select
+        formControlName="courseId"
+        (change)="onCourseChange(branchSelect)"
+      >
+
+        <option value="">Select Course</option>
+
+        @for (course of courses; track course.id) {
+
+          <option [value]="course.id">
+            {{ course.name }}
+          </option>
+
+        }
+
+      </select>
+
+      @if (
+        f['courseId'].touched &&
+        f['courseId'].hasError('required')
+      ) {
+
+        <small class="error">
+          Please select a course.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Specialization Dropdown -->
+
+    <div
+      class="form-group"
+      [hidden]="!f['courseId'].value"
+    >
+
+      <label>Specialization *</label>
+
+      <select
+        #branchSelect
+        formControlName="branchId"
+      >
+
+        <option value="">
+          Select Specialization
+        </option>
+
+        @for (
+          branch of filteredSpecializations;
+          track branch.id
+        ) {
+
+          <option [value]="branch.id">
+            {{ branch.name }}
+          </option>
+
+        }
+
+      </select>
+
+      @if (
+        f['branchId'].touched &&
+        f['branchId'].hasError('required')
+      ) {
+
+        <small class="error">
+          Please select a specialization.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Declaration Checkbox -->
+
+    <div class="form-group">
+
+      <label>
+
+        <input
+          type="checkbox"
+          formControlName="agree"
+        />
+
+        I confirm that the entered information
+        is correct.
+
+      </label>
+
+      @if (
+        f['agree'].touched &&
+        f['agree'].hasError('required')
+      ) {
+
+        <small class="error">
+          Please accept the declaration.
+        </small>
+
+      }
+
+    </div>
+
+
+    <!-- Form Buttons -->
+
+    <div class="button-group">
+
+      <button type="submit">
+        Submit
+      </button>
+
+      <button
+        type="button"
+        (click)="updateFirstName()"
+      >
+        Update First Name
+      </button>
+
+      <button
+        type="button"
+        (click)="setFormValue()"
+      >
+        Set Value
+      </button>
+
+      <button
+        type="button"
+        (click)="patchFormValue()"
+      >
+        Patch Value
+      </button>
+
+      <button
+        type="button"
+        (click)="resetForm()"
+      >
+        Reset
+      </button>
+
+    </div>
+
+  </form>
+
+
+  <!-- Debugging Form Data -->
+
+  <h3>Form Status: {{ studentForm.status }}</h3>
+
+  <pre>{{ studentForm.value  }}</pre>
+
+</div>
