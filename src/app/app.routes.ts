@@ -26,6 +26,11 @@ export const routes: Routes = [
         pathMatch:'full'
 
     },
+
+    {
+      path:'form',
+      loadComponent:()=>import('./angular-form/angular-form').then((c)=>c.AngularForm)
+    },
        {
         path:'edit-product',
         loadComponent:()=>import('./edit-product/edit-product').then((c)=>c.EditProduct),

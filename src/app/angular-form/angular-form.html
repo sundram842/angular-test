@@ -1,0 +1,68 @@
+<form [formGroup]="studentForm">
+
+    <label>First Name</label>
+
+    <input type="text" formControlName='firstName' placeholder="Enter Name..." />
+
+    @if(f['firstName'].touched){
+
+    @if(f['firstName'].hasError('required')){
+    <p>
+        First name is required
+    </p>
+    }
+
+    @if(f['firstName'].hasError('minlength')){
+    <p>
+        Minimum 3 char are required
+    </p>
+    }
+
+    @if(f['firstName'].hasError('maxlength')){
+    <p>
+        Max 30 Char is allowed
+    </p>
+    }
+
+
+    }
+
+    <input type="text" formControlName='lastName' placeholder="Enter last Name..." />
+
+    @if(f['lastName'].touched){
+
+    @if(f['lastName'].hasError('maxlength')){
+    <p>
+        Max 30 Char is allowed
+    </p>
+    }
+
+
+    }
+
+    <div formArrayName="phones">
+
+        @for(phone of phones.controls; track phone; let i = $index){
+            <input
+             type="text"
+             [formControlName]="i"
+            />
+
+            <button (click)="removePhoneNumber(i)">
+                remove
+            </button>
+        }
+
+        <div>
+            <button
+             type="button"
+             (click)="addPhone()"
+            >
+                +
+            </button>
+        </div>
+
+    </div>
+
+
+</form>
