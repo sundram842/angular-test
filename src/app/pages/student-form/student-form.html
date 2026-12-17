@@ -1,0 +1,111 @@
+@if (notFound) {
+  <div class="card narrow">
+    <h2>Student not found</h2>
+    <a class="btn" routerLink="/students">Back to list</a>
+  </div>
+} @else {
+  <div class="form-layout">
+    <div class="card">
+      <h2>{{ isEdit ? 'Edit Student' : 'Add Student' }}</h2>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Name -->
+        <label>
+          Full name *
+          <input formControlName="name" placeholder="e.g. Neha Singh" />
+        </label>
+        @if (showErrors('name')) {
+          <small class="error">
+            @if (form.controls.name.hasError('required')) { Name is required. }
+            @if (form.controls.name.hasError('minlength')) { Name must be at least 3 characters. }
+            @if (form.controls.name.hasError('whitespace')) { Name cannot be only spaces. }
+          </small>
+        }
+
+        <!-- Email -->
+        <label>
+          Email *
+          <input type="email" formControlName="email" placeholder="name@school.com" />
+        </label>
+        @if (showErrors('email')) {
+          <small class="error">
+            @if (form.controls.email.hasError('required')) { Email is required. }
+            @if (form.controls.email.hasError('email')) { Enter a valid email address. }
+            @if (form.controls.email.hasError('emailTaken')) { This email is already used by another student. }
+          </small>
+        }
+
+        <div class="row">
+          <!-- Age -->
+          <div>
+            <label>
+              Age *
+              <input type="number" formControlName="age" />
+            </label>
+            @if (showErrors('age')) {
+              <small class="error">Age must be between 16 and 60.</small>
+            }
+          </div>
+
+          <!-- Grade -->
+          <div>
+            <label>
+              Grade (%) * — letter: <strong>{{ letterGrade() }}</strong>
+              <input type="number" formControlName="grade" />
+            </label>
+            @if (showErrors('grade')) {
+              <small class="error">Grade must be between 0 and 100.</small>
+            }
+          </div>
+        </div>
+
+        <!-- Course -->
+        <label>
+          Course *
+          <select formControlName="course">
+            <option value="" disabled>-- Select a course --</option>
+            @for (course of courses; track course) {
+              <option [value]="course">{{ course }}</option>
+            }
+          </select>
+        </label>
+        @if (showErrors('course')) {
+          <small class="error">Please select a course.</small>
+        }
+
+        <!-- Subjects (FormArray) -->
+        <fieldset formArrayName="subjects">
+          <legend>Subjects *</legend>
+          @for (control of subjects.controls; track control; let i = $index) {
+            <div class="subject-row">
+              <input [formControlName]="i" placeholder="Subject {{ i + 1 }}" />
+              <button type="button" class="danger small" (click)="removeSubject(i)" [disabled]="subjects.length === 1">
+                ✕
+              </button>
+            </div>
+            @if (control.invalid && control.touched) {
+              <small class="error">Subject name is required.</small>
+            }
+          }
+          <button type="button" class="secondary small" (click)="addSubject()">+ Add subject</button>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">{{ isEdit ? 'Update' : 'Save' }}</button>
+          <button type="button" class="secondary" (click)="onReset()">Reset</button>
+          <a class="btn secondary" routerLink="/students">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Live form state, useful while learning -->
+    <div class="card form-state">
+      <h3>Form state</h3>
+      <p>
+        Status: <strong [class.ok]="form.valid" [class.bad]="form.invalid">{{ form.status }}</strong> ·
+        Dirty: <strong>{{ form.dirty }}</strong> · Touched: <strong>{{ form.touched }}</strong>
+      </p>
+      <pre>{{ form.value | json }}</pre>
+    </div>
+  </div>
+}

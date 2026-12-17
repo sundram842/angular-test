@@ -1,0 +1,27 @@
+@if (student; as s) {
+  <div class="card narrow">
+    <div class="card-head">
+      <h2>{{ s.name }}</h2>
+      <span class="badge" [appGradeColor]="s.grade">{{ s.grade }}%</span>
+    </div>
+
+    <table class="details">
+      <tr><th>ID</th><td>{{ s.id }}</td></tr>
+      <tr><th>Email</th><td>{{ s.email }}</td></tr>
+      <tr><th>Age</th><td>{{ s.age }}</td></tr>
+      <tr><th>Course</th><td>{{ s.course }}</td></tr>
+      <tr><th>Subjects</th><td>{{ s.subjects.join(', ') }}</td></tr>
+    </table>
+
+    <div class="actions">
+      <a class="btn" [routerLink]="['/students', s.id, 'edit']">Edit</a>
+      <a class="btn secondary" routerLink="/students">Back to list</a>
+    </div>
+  </div>
+} @else {
+  <div class="card narrow">
+    <h2>Student not found</h2>
+    <p class="muted">No student has the id “{{ id }}”.</p>
+    <a class="btn" routerLink="/students">Back to list</a>
+  </div>
+}

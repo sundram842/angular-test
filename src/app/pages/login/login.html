@@ -1,0 +1,37 @@
+<div class="card narrow">
+  <h2>Login</h2>
+  <p class="muted">Demo credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+
+  @if (returnUrl) {
+    <p class="info">Please log in to open <code>{{ returnUrl }}</code>.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <label>
+      Username
+      <input formControlName="username" autocomplete="username" />
+    </label>
+    @if (form.controls.username.invalid && form.controls.username.touched) {
+      <small class="error">Username is required.</small>
+    }
+
+    <label>
+      Password
+      <input type="password" formControlName="password" autocomplete="current-password" />
+    </label>
+    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+      <small class="error">Password is required.</small>
+    }
+    @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+      <small class="error">Password must be at least 6 characters.</small>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit">Login</button>
+    </div>
+  </form>
+</div>

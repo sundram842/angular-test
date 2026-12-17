@@ -1,0 +1,50 @@
+<div class="page-head">
+  <h2>Students</h2>
+  <a class="btn" routerLink="/students/new">+ Add Student</a>
+</div>
+
+<div class="stats">
+  <div class="card stat" appHighlight>
+    <span class="muted">Total students</span>
+    <strong>{{ filteredStudents().length }}</strong>
+  </div>
+  <div class="card stat" appHighlight="#eafaf0">
+    <span class="muted">Average grade</span>
+    <strong>{{ averageGrade() }}%</strong>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input #searchBox type="search" placeholder="Search by name or course…" (input)="onSearch($event)" />
+  <label class="checkbox">
+    <input type="checkbox" [checked]="showCards()" (change)="showCards.set(!showCards())" />
+    Show cards (untick to see ngOnDestroy)
+  </label>
+</div>
+
+@if (lastAction()) {
+  <p class="info">{{ lastAction() }}</p>
+}
+
+<div class="layout">
+  <section class="grid">
+    @if (showCards()) {
+      @for (student of filteredStudents(); track student.id) {
+        <app-student-card
+          [student]="student"
+          (viewDetails)="onViewDetails($event)"
+          (deleteStudent)="onDelete($event)"
+          (boostGrade)="onBoostGrade($event)"
+        />
+      } @empty {
+        <p class="muted">No students found.</p>
+      }
+    } @else {
+      <p class="muted">Cards are hidden.</p>
+    }
+  </section>
+
+  <aside>
+    <app-lifecycle-log />
+  </aside>
+</div>

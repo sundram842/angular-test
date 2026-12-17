@@ -1,0 +1,24 @@
+<div class="card student-card" appHighlight="#f0f6ff">
+  <div class="card-head">
+    <h3>{{ student.name }}</h3>
+    <span class="badge" [appGradeColor]="student.grade">{{ student.grade }}%</span>
+  </div>
+
+  <p>{{ student.course }} · Age {{ student.age }}</p>
+  <p class="muted">{{ student.email }}</p>
+
+  <div class="chips">
+    @for (subject of student.subjects; track subject) {
+      <span class="chip">{{ subject }}</span>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="button" (click)="viewDetails.emit(student)">View</button>
+    <a class="btn secondary" [routerLink]="['/students', student.id, 'edit']">Edit</a>
+    <button type="button" class="secondary" (click)="boostGrade.emit(student)" [disabled]="student.grade >= 100">
+      +5 Grade
+    </button>
+    <button type="button" class="danger" (click)="deleteStudent.emit(student)">Delete</button>
+  </div>
+</div>
