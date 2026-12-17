@@ -12,6 +12,8 @@ export class AngularForm1 {
 
   studentForm: FormGroup;
 
+  filteredSpecializations:any;
+
   // Main courses
   courses = [
     { id: 1, name: 'B.Tech' },
@@ -78,7 +80,11 @@ export class AngularForm1 {
     // Reset specialization when the course changes
     this.studentForm.get('courseId')!
       .valueChanges.subscribe((res)=>{
-        console.log(res);
+        if(res){
+          this.filteredSpecializations = this.specializations.filter((item)=>item.courseId === Number(res));
+          console.log(this.filteredSpecializations);
+          
+        }
         
       })
 
@@ -198,42 +204,42 @@ export class AngularForm1 {
   }
 
   // Filter specializations based on selected course
-  get filteredSpecializations() {
+  // get filteredSpecializations() {
 
-    const courseId = Number(
-      this.studentForm.get('courseId')?.value
-    );
+  //   const courseId = Number(
+  //     this.studentForm.get('courseId')?.value
+  //   );
 
-    return this.specializations.filter(
-      item => item.courseId === courseId
-    );
+  //   return this.specializations.filter(
+  //     item => item.courseId === courseId
+  //   );
 
-  }
+  // }
 
-  // Automatically focus and try to open specialization
-  onCourseChange(branchSelect: HTMLSelectElement) {
+  // // Automatically focus and try to open specialization
+  // onCourseChange(branchSelect: HTMLSelectElement) {
 
-    if (!this.f['courseId'].value) {
-      return;
-    }
+  //   if (!this.f['courseId'].value) {
+  //     return;
+  //   }
 
-    // Render the updated specialization options
-    this.cdr.detectChanges();
+  //   // Render the updated specialization options
+  //   this.cdr.detectChanges();
 
-    branchSelect.focus();
+  //   branchSelect.focus();
 
-    try {
+  //   try {
 
-      branchSelect.showPicker?.();
+  //     branchSelect.showPicker?.();
 
-    } catch {
+  //   } catch {
 
-      // Fallback: the dropdown remains focused
-      // if the browser prevents automatic opening.
+  //     // Fallback: the dropdown remains focused
+  //     // if the browser prevents automatic opening.
 
-    }
+  //   }
 
-  }
+  // }
 
   // Update a single form control
   updateFirstName() {
