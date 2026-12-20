@@ -1,4 +1,4 @@
-<form [formGroup]="studentForm">
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
 
     <label>First Name</label>
 
@@ -26,6 +26,8 @@
 
 
     }
+    <label>Last Name</label>
+
 
     <input type="text" formControlName='lastName' placeholder="Enter last Name..." />
 
@@ -43,26 +45,109 @@
     <div formArrayName="phones">
 
         @for(phone of phones.controls; track phone; let i = $index){
-            <input
-             type="text"
-             [formControlName]="i"
-            />
+        <input type="text" [formControlName]="i" />
 
-            <button (click)="removePhoneNumber(i)">
-                remove
-            </button>
+        @if(phone.touched){
+        @if(phone.hasError('required')){
+        <p>
+            Phone number is required
+        </p>
+        }
+        @if(phone.hasError('pattern')){
+        <p>
+            Only number are allowed
+        </p>
+
+        }
+
+        @if(phone.hasError('duplicateNumber')){
+        <p>
+            Number is Duplicate
+        </p>
+
+        }
+
+        }
+
+        @if(phones.hasError('duplicateNumber')){
+
+        <p>Phone number is duplicate</p>
+
+        }
+
+
+        <button (click)="removePhoneNumber(i)">
+            remove
+        </button>
         }
 
         <div>
-            <button
-             type="button"
-             (click)="addPhone()"
-            >
+            <button type="button" (click)="addPhone()">
                 +
             </button>
         </div>
 
     </div>
+
+
+    <!-- course dropdown -->
+
+    <label>Courses</label>
+
+    <select formControlName="courseId">
+
+        <option value="">Select Course</option>
+
+        @for(course of courses; track courses.id){
+        <option [value]="course.id">{{course?.name}}</option>
+        }
+
+    </select>
+
+
+    <!-- specializations dropdown -->
+
+    <label>specializations</label>
+
+    <select formControlName="branchId">
+
+        <option value="">Select specializations</option>
+
+        @for(specializations of filterSpecializations; track filterSpecializations.id){
+        <option [value]="specializations.id">{{specializations?.name}}</option>
+        }
+
+    </select>
+
+    <input formArrayName="dob" type="date">
+
+    <label>
+        <input type="radio" formControlName="gender" value="Male">
+        Male
+
+    </label>
+
+    <label>
+        <input type="radio" formControlName="gender" value="Female">
+        Female
+
+    </label>
+
+    <label>
+        <input type="checkbox" formControlName="agree" value="i agree th T&C">
+
+        I agree T&C
+
+    </label>
+
+
+    <button type="submit">Submit</button>
+
+
+
+
+
+
 
 
 </form>
