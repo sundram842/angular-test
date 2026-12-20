@@ -1,0 +1,9 @@
+<form [formGroup]="loggedFormGroup" (ngSubmit)="onSubmit()">
+    <label>Email</label>
+    <input type="text" placeholder="Enter Register Email" formControlName="email" />
+    <label>Password</label>
+    <input type="text" placeholder="Enter password" formControlName="password" />
+
+    <button type="submit" [disabled]="loggedFormGroup.invalid" >Submit</button>
+
+</form>

@@ -26,6 +26,14 @@ export const routes: Routes = [
         pathMatch:'full'
 
     },
+    {
+      path:'loggedIn',
+      loadComponent:()=>import('./event/login/login').then((c)=>c.Login)
+    },
+     {
+      path:'event-list',
+      loadComponent:()=>import('./event/event-list/event-list').then((c)=>c.EventList)
+    },
 
     {
       path:'form',
